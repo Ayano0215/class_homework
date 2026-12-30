@@ -46,6 +46,24 @@ with TestClient(app) as transport:
     else:
      t.send_json(dict(x=3))
      assert s.receive_json()['p']['x']==3
+ with transport.websocket_connect('/island-live',headers=h) as g:
+  assert g.receive()['code']==4401
+ with transport.websocket_connect('/island-live',headers={**h,'cookie':'qi='+a.cookies['qi']}) as s:
+  s.send_json(dict(pet='A',mail='private',shirt=99))
+  who=s.receive_json()
+  assert who['people'][0]['shirt']==0 and 'private' not in str(who)
+  s.receive_json()
+  with transport.websocket_connect('/island-live',headers={**h,'cookie':'qi='+b.cookies['qi']}) as t:
+   t.send_json(dict(pet='B'))
+   assert len(t.receive_json()['people'])==2
+   t.receive_json();s.receive_json()
+   t.send_json(dict(kind='say',text='hello'))
+   assert s.receive_json()['text']=='hello'
+   t.send_json(dict(kind='pose',pose='jump'))
+   assert s.receive_json()['pose']=='jump'
+   t.send_json(dict(kind='move',x=782,y=720))
+   assert s.receive_json()['x']==782
+ print('PASS island login, privacy, actions and chat')
 post(a,'logout');post(a,'mail',401)
 print('PASS privacy, dates, moderation, replies, block, retired endpoints, 5 socket modes, logout')
 post(a,'login',name='name_a',pwd='local_dummy_123')
