@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quokka Island · 小島衣櫥</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#503729;--chestnut:#884931;--rule:#dfc8ac;--warm:#f6e9d7;--studio:#fff9ee;--leaf:#42644e}
+body{margin:0;background:var(--studio);color:var(--ink);font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif;accent-color:var(--chestnut)}
+button,select,input{font:inherit;cursor:pointer;color:inherit;border-radius:10px;border:1px solid var(--rule);background:transparent;padding:7px 11px;min-height:39px}
+button:hover,select:hover{background:#f8ebd5}
+:focus-visible{outline:3px solid #47868a;outline-offset:2px}
+button[aria-pressed=true],.primary{background:var(--leaf);color:white;border-color:var(--leaf)}
+.primary:hover{background:#355741}
+button:disabled{opacity:.55;cursor:default}
+a{color:var(--leaf)}
+main{max-width:1120px;padding:20px 30px;margin:auto}
+header,.tools,nav,figcaption,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:13px;justify-content:space-between}
+h1{display:flex;align-items:center;gap:12px;font:italic 700 clamp(22px,3.5vw,34px) Georgia;margin:0}
+h1 b{font:700 16px/1.4 system-ui;letter-spacing:.13em;border-left:1px solid #b59473;padding-left:14px}
+#account{font-size:14px}
+section{display:grid;grid-template-columns:.93fr 1.07fr;gap:5%;margin-top:24px;align-items:start}
+figure{margin:0}
+.stage{position:relative;isolation:isolate;background:#f6e6ce;border-radius:48% 48% 18px 18px / 30% 30% 18px 18px;overflow:hidden}
+.stage:after{content:"";position:absolute;inset:9px;z-index:-1;border:1.5px dashed #bf9870;border-radius:inherit}
+#model{height:min(47vh,416px);width:100%;margin:auto;object-fit:contain;display:block}
+#look{color:var(--chestnut)}
+figcaption{margin:12px 0 0;justify-content:space-between}
+#clock{font:italic 16px Georgia}
+#time{width:100%;padding:0;margin:0;min-height:25px}
+.tools{justify-content:center;font-size:14px}
+.tools input{min-height:0;vertical-align:middle}
+.tools button,.tools select{padding:6px 10px}
+nav{border-bottom:1px solid var(--rule);padding-bottom:12px;gap:3px}
+nav button{border:0;border-radius:8px;font-weight:650;flex:auto}
+h2{font-size:15px;margin:13px 0 9px;letter-spacing:.08em}
+#looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#looks button{font-size:14px;position:relative;padding:0 0 6px;min-width:0;background:#fcf2e3}
+#looks button[aria-pressed=true]{color:var(--chestnut);background:#ffe1bf;border:2px solid #ae6546}
+#looks button:hover{border-color:var(--chestnut)}
+#looks canvas{display:block;width:100%;height:clamp(72px,10vh,100px);object-fit:contain;pointer-events:none}
+#looks button:last-child{grid-column:1/-1;background:transparent;padding:7px}
+#looks button:last-child[aria-pressed=true]{background:#ffe1bf}
+#looks button:last-child canvas{display:none}
+#options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#options button{font-size:15px;padding:8px 3px}
+#options em{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:5px}
+#description{font-size:14px;margin:13px 0 5px;color:#825c45}
+footer{border-top:1px solid var(--rule);margin-top:20px;padding:16px 0 0;justify-content:space-between;font-size:14px}
+#note{color:var(--leaf);min-height:24px;font-size:14px;text-align:center;margin:7px 0}
+#label{cursor:text;width:180px;font-size:16px}
+#hang{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hang article{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;border:1px dashed var(--rule);border-radius:12px;padding:10px;align-content:center}
+#hang b{font-size:14px;text-align:center;width:100%;overflow-wrap:anywhere}
+#hang canvas{width:100%;height:86px;object-fit:contain}
+#hang button{font-size:13px;padding:6px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ main{padding:12px 4vw}
+ header{padding-bottom:8px}h1{gap:8px}h1 b{font-size:13px;padding-left:8px}#account{font-size:12px}
+ section{display:block;margin-top:11px}
+ .stage{max-width:420px;margin:auto}#model{height:clamp(196px,32svh,310px)}
+ #look{font-size:12px;bottom:9px}
+ figcaption{font-size:14px;margin:5px 0 0}
+ .tools{gap:5px;font-size:13px}.tools button,.tools select{padding:5px 7px}
+ nav{gap:1px;margin-top:10px;padding:6px 0;border-top:1px solid var(--rule)}nav button{font-size:14px;padding:5px 3px}
+ #looks{gap:5px}#looks button{font-size:12px}
+ #options{gap:5px}#options button{font-size:14px}h2{margin:8px 0}
+ footer{margin-top:10px;font-size:13px}footer button{padding:6px 9px}
+ #description{font-size:13px}#hang article{padding:6px}
+}
+</style></head>
+<body><main>
+<header><h1>Quokka Island <b>小島衣櫥</b></h1><span id="account">本機試穿</span></header>
+<section><figure>
+<div class="stage"><canvas id="model" width="720" height="960" aria-label="試穿中的短尾矮袋鼠"></canvas></div>
+<figcaption><b><span id="look"></span> · <span id="name"></span></b><span id="clock"></span></figcaption><input type="range" min="0" max="1000" value="0" aria-label="動作時間" id="time">
+<div class="tools"><button id="prev" aria-label="上一格">‹</button><button id="play" class="primary">暫停</button><button id="next" aria-label="下一格">›</button><select id="speed" aria-label="速度"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select><label><input type="checkbox" id="rig">骨架</label><label><input type="checkbox" id="flip">翻面</label></div>
+</figure><div><nav aria-label="試穿分類"></nav>
+<div id="description"></div>
+<div id="looks"></div><div id="options"></div>
+<div id="saved" hidden><p class="row"><input type="text" id="label" maxlength="16" placeholder="幫造型取名" aria-label="造型名稱"></p><div id="hang"></div></div>
+</div></section>
+<footer><div class="row"><button class="primary" id="wear">保存穿搭</button><button id="save">我的衣架</button><a id="game" href="/#studio" hidden>回島試穿</a></div><div class="row"><button id="png">透明 PNG</button><button id="svg">分層 SVG</button></div></footer>
+<div id="note" role="status"></div></main>
+<script>
+/* PUPPET */
+/* HANGING */
+const $=s=>document.querySelector(s),cv=$('#model')
+let selected=0,m='hello',u=.1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0
+let draft={},tab='looks',member=false,looks={},connection='file',owner=null
+const tabs={looks:'整套',fur:'毛色',shirt:'衣服',hat:'頭飾',accessory:'配件',actions:'動作',saved:'衣架'}
+function use(i){
+ let [label,pose,fur,shirt,hat,accessory]=Q2.styles[i]
+ draft={fur,shirt,hat,accessory};selected=i;m=pose;u=.14
+}
+function note(t){$('#note').textContent=t}
+async function api(op,d={}){
+ let res=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+ let data=await res.json()
+ if(!res.ok)throw Error(data.detail||'無法連線');return data
+}
+function setDraft(item){
+ draft=hanging.pick(item)
+ m=Object.hasOwn(Q2.actions,draft.pose)?draft.pose:'idle'
+ selected=-1;u=.16
+}
+function add(parent,label,fn,active){
+ let el=document.createElement('button');el.textContent=label
+ if(active!=null)el.setAttribute('aria-pressed',active)
+ el.onclick=async()=>{el.disabled=true;try{await fn()}catch(e){note(e.message)}finally{el.disabled=false}}
+ parent.append(el);return el
+}
+function miniature(b,d,mode){
+ let cell=document.createElement('canvas');cell.width=360;cell.height=480
+ Q2.paint(cell,d,mode,.45,{u:.14,shadow:false})
+ b.prepend(cell)
+}
+function repaint(){
+ $('nav').replaceChildren()
+ for(let [k,v] of Object.entries(tabs))add($('nav'),v,()=>{tab=k;repaint()},tab===k)
+ $('#looks').replaceChildren();$('#options').replaceChildren();$('#saved').hidden=tab!=='saved'
+ $('#description').textContent=Object.entries(garments).map(([k,ls])=>ls[draft[k]]).join(' · ')
+ if(tab==='looks')Q2.styles.forEach(([label,pose,fur,shirt,hat,accessory],i)=>{
+   let b=add($('#looks'),label,()=>{use(i);repaint()},i===selected)
+   miniature(b,{fur,shirt,hat,accessory},pose)
+ })
+ else if(tab==='actions')for(let [mode,label] of Object.entries(Q2.actions))add($('#options'),label,()=>{m=mode;u=.14;repaint()},mode===m)
+ else if(tab==='saved')fillRack()
+ else garments[tab].forEach((label,i)=>{
+   let b=add($('#options'),label,()=>{draft[tab]=i;selected=-1;repaint()},draft[tab]===i)
+   if(tab==='fur'){let e=document.createElement('em');e.style.background=furColors[i];b.prepend(e)}
+ })
+ $('#look').textContent=selected<0?'自由搭配':Q2.styles[selected][0]
+ update()
+}
+function fillRack(){
+ $('#hang').replaceChildren()
+ for(let slot=1;slot<=6;slot++){
+   let item=looks[slot],a=document.createElement('article'),title=document.createElement('b')
+   $('#hang').append(a);a.append(title);title.textContent=slot+'　'+(item?.label||'空衣架')
+   if(item){
+     miniature(a,item,item.pose)
+     add(a,'試穿',()=>{setDraft(item);repaint()})
+     add(a,'移除',async()=>{if(confirm('移除這套搭配？')){await verify();looks=await hanging.change(member,'remove',{slot});repaint()}})
+   }
+   add(a,item?'覆蓋':'掛上',async()=>{
+     if(item&&!confirm('要覆蓋這套穿搭嗎？'))return
+     await verify()
+     looks=await hanging.change(member,'keep',{...draft,pose:m,slot,label:$('#label').value.trim()||$('#look').textContent})
+     $('#label').value='';repaint();note('已存到第 '+slot+' 個衣架')
+   })
+ }
+}
+async function verify(){
+ if(connection==='checking')throw Error('正在讀取衣櫥')
+ if(connection==='server'){
+   const r=await fetch('/api')
+   if(!r.ok||(await r.json()).account!==owner)throw Error('登入狀態已改變，請重整頁面')
+ }
+}
+$('#save').onclick=()=>{tab='saved';repaint()}
+$('#wear').onclick=async()=>{
+ try{
+   await verify()
+   let costume={...draft,pose:m}
+   if(member)await api('wear',costume)
+   else{
+     localStorage.setItem('qi.costume',JSON.stringify(costume))
+     let g=JSON.parse(localStorage.getItem('qi.guest')||'{}')
+     localStorage.setItem('qi.guest',JSON.stringify({...g,...costume}))
+   }
+   note(member?'已同步到島上角色':'已保存在目前瀏覽器')
+   $('#wear').textContent='已保存 ✓';setTimeout(()=>$('#wear').textContent='保存穿搭',1800)
+ }catch(e){note(e.message)}
+}
+async function init(){
+ use(0);repaint()
+ if(location.protocol.startsWith('http')){
+  connection='checking'
+  try{
+   let res=await fetch('/api',{signal:AbortSignal.timeout(3000)})
+   if(!res.ok)throw Error()
+   let data=await res.json()
+   if(!data.online)throw Error()
+   owner=data.account;member=!!owner;connection='server'
+   if(member){$('#account').textContent=owner+'　';add($('#account'),'登出',async()=>{await api('logout');location.reload()})}
+   else $('#account').innerHTML='<a href="/#login">登入或註冊</a>'
+   $('#game').hidden=false
+   if(member&&data.state?.shirt!=null)setDraft(data.state)
+  }catch{connection='file';note('目前只會保存在本機')}
+ }
+ try{
+  if(!member){
+   let d=JSON.parse(localStorage.getItem('qi.guest')||'{}')
+   if(d.shirt!=null)setDraft(d)
+  }
+  looks=await hanging.read(member)
+ }catch{note('無法讀取衣架，請檢查連線與瀏覽器儲存權限')}
+ repaint()
+}
+function render(svg=false,save=false){
+ 
+ $('#time').value=u*1000;$('#clock').textContent=(u*Q2.duration[m]).toFixed(2)+' / '+Q2.duration[m].toFixed(2)+' s'
+ return Q2.paint(cv,draft,m,u*Q2.duration[m],{u,flip:$('#flip').checked,bones:!save&&$('#rig').checked,shadow:!save,svg})
+}
+function update(){
+ document.querySelectorAll('#poses button').forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
+ document.querySelectorAll('#moves button').forEach((b,i)=>b.setAttribute('aria-pressed',Object.keys(Q2.actions)[i]===m))
+ $('#name').textContent=Q2.actions[m];$('#play').textContent=paused?'播放':'暫停';render()
+}
+$('#play').onclick=()=>{paused=!paused;update()}
+$('#time').oninput=e=>{paused=true;u=e.target.value/1000;update()}
+for(let n of [-1,1])$(n<0?'#prev':'#next').onclick=()=>{paused=true;u=(1+u+n/24/Q2.duration[m])%1;update()}
+function download(url,ext){let a=document.createElement('a');a.download='Quokka-'+draft.shirt+'-'+m+'.'+ext;a.href=url;a.click()}
+$('#png').onclick=()=>{render(false,true);download(cv.toDataURL(),'png');render()}
+$('#svg').onclick=()=>{let url=URL.createObjectURL(new Blob([render(true,true)],{type:'image/svg+xml'}));download(url,'svg');setTimeout(()=>URL.revokeObjectURL(url),3000);render()}
+$('#rig').onchange=$('#flip').onchange=()=>render()
+function frame(ms){if(!paused){u=(u+Math.min(75,ms-last)*$('#speed').value/1000/Q2.duration[m])%1;render()}last=ms;requestAnimationFrame(frame)}
+init();requestAnimationFrame(frame)
+</script></html>

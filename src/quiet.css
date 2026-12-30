@@ -1,0 +1,290 @@
+/* Keep open sky and uncluttered ground around the character. */
+.logo {
+  width: min(41vw, 72vh);
+  left: 7%;
+  top: 11%;
+  rotate: -3deg;
+  filter: none;
+}
+.coinbox:before,
+.book header h2:before,
+button[aria-pressed='true']:after {
+  display: none;
+}
+.coinbox {
+  top: 54%;
+  left: 72%;
+  width: min(25vw, 39vh);
+  rotate: 4deg;
+}
+.coin {
+  box-shadow:
+    0 5px #b47443,
+    0 7px #824b35,
+    inset 0 0 0 6px #ffe8a5,
+    inset 0 0 0 9px #d9993c;
+  border-width: 3px;
+}
+.welcome {
+  top: 47%;
+  left: 10%;
+  gap: 1.45vh;
+}
+.welcome button {
+  font-size: clamp(17px, 2.25vh, 25px);
+  width: 72%;
+  padding: 0.53em 0.75em;
+}
+.welcome button:nth-child(2) {
+  width: 62%;
+}
+.welcome h2 {
+  font-size: clamp(18px, 2.9vh, 33px);
+  text-shadow: none;
+  margin: 0 0 0.4em;
+}
+.welcome small {
+  background: none;
+  padding: 0;
+  color: #573a33;
+  margin-top: 0.14em;
+}
+.plate {
+  filter: drop-shadow(0 1.8px 0 #8f5c49);
+}
+.plate path:first-child {
+  stroke-width: 2.15px;
+  stroke: #654839;
+}
+.plate path:last-child {
+  display: none;
+}
+.paper,
+.book {
+  box-shadow:
+    2px 4px #fff5d5,
+    3px 6px #af8158,
+    5px 9px 0 3px #8cb5a0,
+    6px 10px 0 5px #563a33;
+  border-width: 2px;
+}
+.paper:before {
+  border: 0;
+}
+.paper header {
+  border-bottom: 1px solid #d6b98a;
+}
+#land .sign {
+  position: absolute;
+  left: 0;
+  translate: -50%;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.2s;
+  top: -14px;
+}
+#land .at:hover .sign,
+#land .at:focus-within .sign {
+  opacity: 1;
+  transform: none;
+}
+#land .hot {
+  top: -153px;
+  bottom: auto;
+  height: 324px;
+}
+#land .hot:before {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: #ffdb6b;
+  border: 4px solid #644734;
+  box-shadow: 0 0 0 4px #fff9e4;
+  rotate: 45deg;
+  border-radius: 58% 53% 8% 51%;
+  animation: nod 3.6s ease-in-out infinite;
+}
+#land .at:hover .hot:before {
+  visibility: hidden;
+}
+@keyframes nod {
+  0%,
+  80%,
+  100% {
+    translate: -50% 0;
+  }
+  90% {
+    translate: -50% -5px;
+  }
+}
+#land .near {
+  background: none;
+  clip-path: none;
+  pointer-events: none;
+}
+#land .near svg {
+  width: 450px;
+  position: absolute;
+  bottom: -78px;
+  left: -35px;
+}
+#walker b {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  top: -27px;
+  text-shadow:
+    1px 1px #fff,
+    -1px 1px #fff,
+    1px -1px #fff,
+    -1px -1px #fff;
+}
+#land .secret {
+  padding: 0;
+}
+.secret .ico {
+  width: 1.8em;
+}
+body:has(#land) .tools button,
+body:has(#land) nav button {
+  min-height: 44px;
+}
+#land .at {
+  z-index: 1;
+}
+#land .at:has(.secret) {
+  z-index: 0;
+}
+.bush {
+  width: 28%;
+  bottom: -4%;
+  left: 62%;
+}
+#wild {
+  bottom: 2%;
+  left: 67%;
+  width: min(18vw, 32vh);
+}
+#wild:not(.out) {
+  clip-path: inset(-20% -10% 35% -10%);
+}
+#field .hide > svg,
+.bush svg {
+  overflow: visible;
+}
+.bush g:nth-child(odd) {
+  animation: breeze 4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+#toast {
+  max-width: 96vw;
+  width: max-content;
+}
+#land[data-light='4'] .shadeDay {
+  background-repeat: no-repeat;
+  background-position: 40% 5%;
+}
+#land[data-light='4'] #walker b {
+  color: #fff;
+  text-shadow: none;
+}
+@media (hover: none) {
+  #land .sign {
+    opacity: 1;
+    top: 83px;
+    font-size: 23px;
+  }
+  #land .hot:before {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .logo {
+    width: 74vw;
+    left: 13%;
+    top: 8%;
+  }
+  .welcome {
+    top: auto;
+    bottom: 8%;
+    left: 7%;
+    width: 86%;
+    gap: 10px;
+  }
+  .welcome h2,
+  .welcome small {
+    background: #fff8e4e6;
+    padding: 0.15em 0.6em;
+    rotate: -1deg;
+  }
+  .coinbox {
+    top: 43%;
+    left: 50%;
+    width: min(43vw, 22vh);
+  }
+  #wild {
+    bottom: 33%;
+    left: 33%;
+    width: 36vw;
+  }
+  .bush {
+    bottom: 27%;
+    left: 19%;
+    width: 62vw;
+  }
+  #land .hot {
+    width: 285px;
+  }
+  #field .hide {
+    min-height: 0;
+  }
+  nav,
+  .tools {
+    font-size: 13px;
+  }
+  .tools {
+    right: 1vw;
+  }
+  nav {
+    left: 1vw;
+  }
+  .tools button,
+  nav button {
+    padding: 0.25em 0.6em;
+  }
+}
+@media (max-height: 500px) {
+  .logo {
+    width: 60vh;
+    top: 5%;
+    left: 11%;
+  }
+  .welcome {
+    gap: 4px;
+    top: 39%;
+  }
+  .welcome button {
+    padding: 0.28em;
+    font-size: 15px;
+  }
+  .welcome h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+  .coinbox {
+    top: 55%;
+  }
+}
+@media (min-aspect-ratio: 23/10) {
+  .welcome {
+    left: 9%;
+  }
+  .logo {
+    left: 7%;
+  }
+}
