@@ -1,0 +1,60 @@
+Co-op revision · Python 3.12.16 · Linux · Chromium
+
+updates
+PASS three 5-second modes and timeout
+PASS local file handoff
+PASS simulated YouTube API errors, host switch, blocked autoplay and playlist rejection
+
+coop
+PASS barrier, melee, damage and recovery
+PASS three stages
+PASS video URL parsing and rejection
+
+lan
+SKIP private IP unreachable. Testing two independent loopback origins instead.
+PASS LAN launcher, two local origins synced second player attacks, data views
+
+rooms
+PASS two users, reconnect, hidden prompt, synced color, Enter and reward
+PASS guest attack synced and account isolation
+PASS shared ID and consent before load
+PASS carry, race, ink damage and radio rooms
+
+playtest
+PASS hide and seek, pause/resume
+PASS race first route, two jumps, speed zone, finish
+PASS 16 recipes, 48 steps, awards
+PASS journal, local reload
+PASS one-time observation reward and private post
+PASS charts, local multiplayer screens, race simulation, ink
+
+routes
+PASS route 1
+PASS route 2
+PASS route 3
+PASS route 4
+PASS route 5
+PASS route 6
+PASS route 7
+PASS route 8
+PASS route 9
+PASS route 10
+PASS charts 1 [ 32, 58, 76 ]
+PASS charts 2 [ 25, 38, 83 ]
+PASS charts 3 [ 31, 47, 100 ]
+PASS charts 4 [ 31, 61, 86 ]
+PASS charts 5 [ 26, 40, 80 ]
+
+server_test
+PASS privacy, dates, moderation, replies, block, retired endpoints, 5 socket modes, logout
+PASS wardrobe ownership, bounds, deletion, progress preservation and sign-out
+
+storage_test
+PASS CLI moderation, backup, isolated restore, sign-in, game state and letter
+
+entry
+PASS intro, tabs, journal link, menu selection, cut gestures and heat
+PASS standalone start and landscape driving
+
+YouTube live media
+NOT PASSED: metadata loaded, both official player variants stalled at zero seconds. Video delivery requests failed in test network.

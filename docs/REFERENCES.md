@@ -1,0 +1,22 @@
+# 原始資料核對
+
+依原壓縮檔重新比對解壓位元組與 CRC。此清單只保留名稱、格式與核對碼。原始參考圖不放入發行檔。
+
+| 檔案 | 解碼 | SHA-256 |
+|---|---|---|
+| 00_完整提示詞.txt | UTF-8 · 1040 行 | 77c9e27cf04d192a7a0054752f6082c00f4388aa5983ae25ed7b703a1159ba1a |
+| 01_場景物件參考.jpg | WEBP · 392 × 347 | 52b212967fbf7880a9d0f0c7e76da96fac9fd097dd91bab3933648b8b62a574a |
+| 02_場景前後景參考.jpg | WEBP · 662 × 446 | ab64cfad308a030e0d44efc0fe3bc2d9804d363e77871eeedef567eac16aecef |
+| 03_場景介面參考封面.jpg | WEBP · 457 × 298 | 339ca106efcf2d40bb690a463cfad461cd5c41f6a662b3dbde7fa024719fdf1f |
+| 04_UI介面參考.jpg | WEBP · 235 × 682 | 97e30e6ad208ffbde557777d8c888821e8b0257e69fb02546aef7a9665294725 |
+| 05_介面參考.jpg | WEBP · 547 × 372 | bdeffb90ca44599bc99e1a9e4516509497f95b9e9249d42838a5501217414245 |
+| 06.png | PNG · 241 × 296 | 181071467d917d4f0553ed9d36d114ef495c91e75b6afc32d51d389e61491c5b |
+| 07.png | PNG · 242 × 311 | 07ab26fd1310984e650d0045bb69794cd392d929def61cdb8456bfbe56cd0d33 |
+| 08.png | PNG · 333 × 307 | fd104528d013023164c4ecfc28fafc06cea9f7172719c03215cf84b75a3d278c |
+| 09.png | PNG · 275 × 328 | c4d0a5b386847657fa7bb2e70f423b958c78c5ab754abf45604d61454b01ec3c |
+| 10.png | PNG · 160 × 278 | ab0369d5a84f731ec59f2690bdcb3d1d7b3e2b106cfd7c261154149d159d4c5a |
+| 11.png | PNG · 351 × 406 | 1098e07ded68e92a6fad67bdd3565b4be0683e8f7a4d642db1984335571aa82d |
+| 12.png | PNG · 333 × 307 | fd104528d013023164c4ecfc28fafc06cea9f7172719c03215cf84b75a3d278c |
+| 遊戲介面參考資訊.txt | UTF-8 · 207 行 | caa816a578b8587e1a233927711efe24d101fec6c3dd49e04aa8ee1c5bc595c1 |
+| IMG_6825.jpeg | JPEG · 942 × 1508 | 378673f677b4de371c97cff9f2aef8cfc44d204526f240bb6a3f3267beea37df |
+| IMG_6826.jpeg | JPEG · 906 × 1554 | 85d2c26e628a5a9619caa30ef8a29935b3f42a2d50daeaf8b49f0513be166129 |

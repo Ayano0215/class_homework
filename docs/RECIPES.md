@@ -1,0 +1,20 @@
+# 野餐動作與墨水遊戲參考
+依選單次序列出參考頁。只取材於料理順序及動作。火力、速度與時間是遊戲參數。第 17 項為墨水濺射的效果參考。
+1. Easy Homemade Pancakes Recipe - Love and Lemons (https://www.loveandlemons.com/pancakes-recipe/)
+2. Classic French Toast Recipe | Pillsbury (https://www.pillsbury.com/recipes/classic-french-toast/5b6fca1b-9be0-4361-a4e8-6bee2a2c6de5)
+3. Soft Scrambled Eggs (https://www.justataste.com/soft-scrambled-eggs-recipe/)
+4. Cheese omelette (https://www.bbcgoodfood.com/recipes/cheese-omelette)
+5. Tomato Basil Soup - Love and Lemons (https://www.loveandlemons.com/tomato-basil-soup-recipe/)
+6. Simple Tomato Pasta Recipe | Coles (https://www.coles.com.au/recipes-inspiration/recipes/simple-tomato-pasta-recipe)
+7. Warm Potato Salad - Jacques Pépin Foundation (https://jp.foundation/video/warm-potato-salad)
+8. Classic Grilled Cheese Sandwich Recipe | Land O’Lakes (https://www.landolakes.com/recipe/6723/classic-grilled-cheese-sandwich/)
+9. Easy egg-fried rice (https://www.bbcgoodfood.com/recipes/egg-fried-rice)
+10. Chicken onigiri - Good Food Middle East (https://www.bbcgoodfoodme.com/recipes/chicken-onigiri/)
+11. Orange Juice Fresh Fruit Salad - A Joyfully Mad Kitchen (https://joyfullymad.com/fresh-fruit-salad-orange-juice/)
+12. Banana Almond Smoothie Recipe | Bon Appétit (https://www.bonappetit.com/recipe/banana-almond-smoothie)
+13. Cucumber and Cream Cheese Sandwiches • Now Cook This! (https://nowcookthis.com/cucumber-and-cream-cheese-sandwiches/)
+14. Blueberry Lemon Granola Yogurt Parfaits – McCormick (https://www.mccormick.com/blogs/recipes/blueberry-lemon-granola-yogurt-parfaits)
+15. Iced tea － Tesco Recipes - Tesco Groceries (https://www.tesco.com/recipes/en-GB/recipe/iced-tea/cooking)
+16. Foolproof Chocolate Chip Cookie Recipe - Gold Medal Flour (https://www.goldmedalflour.com/scratch-tips/tips-to-making-the-best-fool-proof-chocolate-chip-cookies)
+17. VAT Paintsplat! // Houdini for Games | SideFX (https://www.sidefx.com/tutorials/vat-paintsplat-houdini-for-games/?collection=32)
+
