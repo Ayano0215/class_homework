@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: quokka-island
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-cloud.txt && python build.py
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: QI_HOST
+        value: "0.0.0.0"
+      - key: DATABASE_URL
+        sync: false
+      - key: QI_KEY
+        sync: false
