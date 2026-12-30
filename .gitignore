@@ -1,0 +1,15 @@
+private/
+__pycache__/
+.env
+*.sqlite*
+*.bundle
+*.pyc
+.art-backups/
+.venv/
+node_modules/
+.env.*
+*.log
+secret
+*.pem
+*.dump
+*.bak
