@@ -66,7 +66,8 @@ def today():return datetime.now(timezone(timedelta(hours=8))).date().isoformat()
 @app.middleware('http')
 async def headers(request,call_next):
     resp=await call_next(request)
-    resp.headers.update({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; font-src data:; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; media-src data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
+    resp.headers.update({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'none'; font-src data:; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; media-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
+    if request.url.path.startswith('/media/') and resp.status_code==200:resp.headers['Cache-Control']='public,max-age=31536000,immutable'
     return resp
 @app.get('/healthz')
 def health():return {'ok':True}
@@ -80,10 +81,18 @@ def member(ws):
     if not ws.cookies.get('qi'):return None
     with db() as c:return identify(c,ws)
 @app.get('/')
-def index():return FileResponse(root/'index.html')
+def index():return FileResponse(root/('web.html' if (root/'web.html').exists() else 'index.html'))
+@app.get('/media/{filename}')
+def media(filename:str):
+    if not re.fullmatch(r'[a-f0-9]{24}\.(webp|png|mp3|svg|jpg|jpeg)',filename):raise HTTPException(404)
+    path=root/'webmedia'/filename
+    if not path.is_file():raise HTTPException(404)
+    return FileResponse(path)
 @app.get('/wardrobe')
 def wardrobe():return FileResponse(root/'Quokka-Wardrobe.html')
 ALLOWED={"fur":4,"shirt":17,"hat":16,"accessory":9}
+from plaza import install
+install(app,same,member,ALLOWED)
 POSES=set("hello wish idle blink look walk run jump land interact happy shock sleepy sleep eat curious shy comfort mad heart post camera snow flowers".split())
 def validate(value,complete=True):
     if not isinstance(value,dict):fail('造型格式錯誤')
