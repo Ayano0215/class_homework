@@ -24,27 +24,26 @@ async function boot() {
   let style = document.createElement('style')
   style.textContent = '.landscape,.canopy{background-image:url(' + A.island + ')}'
   document.head.append(style)
-  const images = Object.keys(A).filter((x) => isNaN(x))
-  await Promise.all(
-    images.map(async (key) => {
-      let i = new Image()
-      i.src = A[key]
-      await i.decode()
-      $('#load circle').style.strokeDashoffset = 346 * (1 - ++loaded / images.length)
-    }),
-  )
-  if (/^https?:/.test(location.protocol))
-    try {
-      let r = await fetch('/api', { signal: AbortSignal.timeout(2400) }),
-        j = await r.json()
-      online = j.online
-
-      if (j.state) {
-        member = true
-        S = { ...fresh(), ...j.state }
-      }
-    } catch {}
-  if (/^#radio=[A-Za-z0-9_-]{11}$/.test(location.hash)) {
+  const cover=new Image()
+  cover.src=A.cover
+  $('#load circle').style.strokeDashoffset=140
+  if (/^https?:/.test(location.protocol)){
+    for(let attempt=0;attempt<2;attempt++){
+      const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),5000)
+      try{
+        const r=await fetch('/api',{signal:ctl.signal}), j=await r.json()
+        if(!r.ok || !j.online)throw Error()
+        online=true
+        if(j.account){member=true;S={...fresh(),...j.state}}
+        break
+      }catch{}finally{clearTimeout(timer)}
+    }
+  }
+  await Promise.race([cover.decode?.().catch(()=>{}),new Promise(r=>setTimeout(r,1300))])
+  $('#load circle').style.strokeDashoffset=0
+  if(location.hash==='#island' && member && S.created){
+    current='island';island()
+  } else   if (/^#radio=[A-Za-z0-9_-]{11}$/.test(location.hash)) {
     if (!member) S = { ...fresh(), ...guest() }
     current = 'network'
     network(9, location.hash.slice(7))
@@ -90,5 +89,5 @@ async function boot() {
 }
 boot().catch((e) => {
   $('#load').textContent = '素材載入失敗 ' + e.message
-  console.error(e)
+  const retry=document.createElement('button');retry.textContent='重新載入';retry.onclick=()=>location.reload();$('#load').append(retry);console.error(e)
 })

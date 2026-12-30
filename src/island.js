@@ -10,8 +10,8 @@ function intro() {
         if (front) go('welcome')
         else {
           app.innerHTML =
-            '<div id="load"><div style="font-size:1.4rem">反面。小船已經離岸了。</div><small>下次再來，旅人。</small></div>'
-          later(() => location.replace('about:blank'), 2300)
+            '<div id="load"><div style="font-size:1.4rem">反面。小船正繞回碼頭…</div><small>稍等一下，旅人。</small></div>'
+          later(() => go('welcome'), 2300)
         }
       },
       reduce ? 250 : 1900,
@@ -30,7 +30,7 @@ function intro() {
     btn('不賭，直接登島', () => {
       $('.welcome').innerHTML = btn('Let’s Go　→', () => go('welcome'), 'dark')
     }) +
-    '<small>正面登島　·　反面離開本頁</small></div>'
+    '<small>正面登島　·　反面繞島再登岸</small></div>'
 }
 function welcome() {
   let out = false
@@ -106,7 +106,7 @@ function login() {
               btn('註冊', () => auth('register')),
               btn('登入', () => auth('login')),
             )
-          : '<p>目前是單機版。啟動專案伺服器即可使用帳號、跨裝置存檔與多人房間。</p>'
+          : '<p>目前未連上伺服器，請確認網路。</p>'+btn('重新連線',()=>{location.hash='login';location.reload()})
       }`,
       '',
       () => go('welcome'),

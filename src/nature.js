@@ -103,7 +103,7 @@ function frame(ms) {
   requestAnimationFrame(frame)
   if (!layer.children.length || current === 'network') tick(t, dt)
   paint(t, dt)
-  all('.pet').forEach((el) => animatePet(el, reduce ? 1 : t))
+  all('.pet').forEach((el) => {if(el.parentElement.style.visibility!=='hidden')animatePet(el, reduce ? 1 : t)})
 }
 function foliage(seed = 1) {
   let paths = ''

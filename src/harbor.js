@@ -63,10 +63,13 @@ function island() {
    .join('')}</div>
  <div class="locator">${map}<button id="place" ${bind(menu)}>島嶼地圖</button></div>
  <div class="tools maptools">${emblem(timeIcon, '變換時間', cycle)}${emblem(3, '拍照', photo)}${emblem(1, '旅行手帳', () => go('journal'))}${emblem(6, '背包', inventory)}${emblem(0, '目錄', menu)}</div>
- <div class="compass">${emblem(2, '心事郵局', () => go('post'))}${emblem(12, '遊樂森林', () => go('play'), 'mainAction')}${emblem(8, '跳躍', () => act('jump', 780))}</div>
+ <div id="social" aria-label="本島互動"></div><section id="sheetLive" hidden></section>
  <div class="directions">${btn('‹', () => (target -= 820), '', 'aria-label="向左"')}${btn('›', () => (target += 820), '', 'aria-label="向右"')}${btn('設定', settings)}</div>`
   let land = $('#land'),
     walker = $('#walker')
+  startPlaza(land,walker,(x)=>{target=x-innerWidth/k/2},x=>{
+    if(Math.abs(px-x)>100){px=tx=x;py=ty=clamp(py,...boundaries(x));target=x-innerWidth/k/2}
+  })
   const waypoint = document.createElement('i')
   waypoint.className = 'waypoint'
   land.append(waypoint)
@@ -97,7 +100,8 @@ function island() {
     target = camera = clamp(px - (innerWidth / k) * 0.46, 0, max)
   }
   cycle()
-  listen(window, 'resize', size)
+  listen(window, 'resize', ()=>{size();target=px-innerWidth/k/2})
+  if(innerWidth<720)target=camera=clamp(px-innerWidth/k/2,0,max)
   listen(
     land,
     'wheel',
